@@ -3,6 +3,8 @@ import {
   } from "react-router";
 import RootLayout from "../RootLayout/RootLayout";
 import Home from "../Pages/Home";
+import Bills from "../Pages/Bills";
+import Profile from "../Pages/Profile";
   
   
 export const router = createBrowserRouter([
@@ -13,6 +15,14 @@ export const router = createBrowserRouter([
         {
             path:"/",
             Component: Home,
+        },
+        {
+            path:"/bills",
+            Component: Bills,
+        },
+        {
+            path:"/profile",
+            Component: Profile,
         }
       ]
     },

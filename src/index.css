@@ -8,16 +8,20 @@
 @plugin "daisyui/theme" {
     name: "light";
     default: true;
-    --color-primary: #403f3f;
-    --color-secondary: #D72050;
-    --color-base-200: #f3f3f3;
-    --color-base-300: #e7e7e7;
-    --color-accent: #706f6f;
+    --color-primary: #1E3A8A;
+    --color-bg: #E0F2FE;
+    --color-card-bg: #F9FAFB;
+    --color-button: 	#38BDF8;
+    --color-border: #64748B;
+    --color-hover: #1E40AF;
+    --color-footer: #E2E8F0;
 }
 
 * {
     font-family: "Inter Tight", sans-serif;
 }
-a.active {
-    @apply bg-base-300;
-}
+/* a.active {
+    @apply bg-hover;
+} */
+
+/* //#1E3A8A #E0F2FE 	#F9FAFB #38BDF8 #64748B #1E40AF #E2E8F0 */
