@@ -5,6 +5,7 @@ import RootLayout from "../RootLayout/RootLayout";
 import Home from "../Pages/Home";
 import Bills from "../Pages/Bills";
 import Profile from "../Pages/Profile";
+import Login from "../Pages/Login";
   
   
 export const router = createBrowserRouter([
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
         {
             path:"/profile",
             Component: Profile,
+        },
+        {
+            path:"/login",
+            Component: Login,
         }
       ]
     },

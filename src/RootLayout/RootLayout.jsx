@@ -8,9 +8,11 @@ const RootLayout = () => {
     return (
         <div className='bg-blue-50'> 
             <Navbar/>
-            <Hero/>
+            
             <div className='bg-[#E0F2FE]'>
-            <Outlet></Outlet>
+            <Outlet>
+                <Hero/>
+            </Outlet>
             </div>
         </div>
     );
