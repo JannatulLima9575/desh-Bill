@@ -1,9 +1,18 @@
 import React from "react";
-import heroImage from "../../../src/assets/hero.jpg";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
+import { NavLink } from "react-router";
+import { Autoplay, EffectFade } from "swiper/modules";
+import "swiper/css/effect-fade";
+
+// Example image list
+const slideImages = [
+  "/src/assets/hero.jpg",
+  "/src/assets/hero1.avif",
+  "/src/assets/hero3.jpg",
+];
 
 // Organization Icons
 const icons = [
@@ -28,17 +37,32 @@ const Hero = () => {
             এক প্ল্যাটফর্ম থেকে পান DESCO, WASA, TITAS সহ সকল সার্ভিসের বিল। <br />
             Division-wise support সহ সহজে ইউজার ফ্রেন্ডলি অভিজ্ঞতা।
           </p>
-          <button className="btn bg-blue-600 text-white hover:bg-blue-700">
+          <NavLink to="/login" className="btn bg-blue-600 text-white hover:bg-blue-700">
             এখনই শুরু করুন
-          </button>
+          </NavLink>
         </div>
+
+          {/* Right Image Slider */}
         <div className="md:w-1/2">
-          <img
-            src={heroImage}
-            alt="Hero Winter"
-            className="w-full rounded-xl shadow-lg"
-          />
+        <Swiper
+            modules={[Autoplay, EffectFade]}
+            autoplay={{ delay: 2500, disableOnInteraction: false }}
+            effect="fade"
+            loop={true}
+            className="rounded-xl overflow-hidden shadow-xl"
+          >
+             {slideImages.map((img, index) => (
+              <SwiperSlide key={index}>
+                <img
+                  src={img}
+                  alt={`Slide ${index}`}
+                  className="w-full rounded-xl shadow-lg"
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
+
       </div>
 
       {/* Trusted Organizations Slider */}
@@ -60,7 +84,7 @@ const Hero = () => {
         >
           {icons.map((icon) => (
             <SwiperSlide key={icon.name}>
-              <div className="bg-white p-4 rounded-xl shadow text-center hover:shadow-md transition">
+              <div className="bg-white p-4 rounded-xl shadow text-center transition-transform duration-300 hover:scale-105 hover:shadow-lg">
                 <img
                   src={icon.img}
                   alt={icon.name}

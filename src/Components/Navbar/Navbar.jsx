@@ -1,7 +1,9 @@
-import React from "react";
+import React, { use } from "react";
 import { Link } from "react-router";
+import { AuthContext } from "../../Provider/AuthProvider";
 
 const Navbar = () => {
+  const { user } = use(AuthContext);
   return (
     <div className="navbar w-11/12 mx-auto  bg-[#E2E8F0] text-[#1E3A8A] shadow-sm">
       <div className="navbar-start">
