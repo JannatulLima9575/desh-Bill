@@ -21,7 +21,7 @@ const Hero = () => {
       {/* Hero Banner */}
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 px-6 py-16">
         <div className="md:w-1/2 text-center md:text-left">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-blue-900">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-blue-900 md:leading-snug">
             সহজে বিল পরিশোধ করুন <br /> এখন আপনার নিজের শহর থেকে!
           </h1>
           <p className="text-gray-700 mb-6">
