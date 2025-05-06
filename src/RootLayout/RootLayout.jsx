@@ -7,9 +7,9 @@ import Footer from '../Components/Footer/Footer';
 
 const RootLayout = () => {
     return (
-        <div className='bg-blue-50'> 
+        <div className='bg-blue-50 min-h-screen flex flex-col'> 
             <Navbar/>
-            <div className='max-h-screen'>
+            <div className=' flex-1'>
             <Outlet>
                 <Hero/>
             </Outlet>

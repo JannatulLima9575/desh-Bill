@@ -5,7 +5,7 @@ const SingleCard = ({ card }) => {
   const { id, bill_type, icon, organization, amount, ['due-date']: dueDate } = card;
 
   return (
-    <div className="flex items-center justify-between bg-[#F9FAFB] rounded-lg p-4 my-3 shadow-sm hover:shadow-md transition-all">
+    <div className="flex w-11/12 mx-auto items-center justify-between bg-[#F9FAFB] rounded-lg p-4 my-3 shadow-sm hover:shadow-md transition-all">
       {/* Left Section: Icon & Info */}
       <div className="flex items-center gap-4">
         <img src={icon} alt={bill_type} className="w-10 h-10 object-contain" />
