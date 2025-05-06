@@ -28,7 +28,7 @@ const Register = () => {
   };
   return (
     <div className="bg-blue-50 min-h-screen flex justify-center items-center">
-      <div className="flex flex-col md:flex-row bg-white rounded-xl shadow-lg overflow-hidden max-w-5xl w-full">
+      <div className="flex flex-col mx-4 md:flex-row bg-white rounded-xl shadow-lg overflow-hidden max-w-5xl w-full">
         {/* Image Section */}
         <div className="hidden md:flex items-center justify-center bg-white p-8">
           <img

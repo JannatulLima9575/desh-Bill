@@ -7,6 +7,7 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import AuthLayout from "../RootLayout/AuthLayout";
 import UpdateProfile from "../Pages/UpdateProfile";
+import BillDetails from "../Pages/BillDetails";
 
 export const router = createBrowserRouter([
   {
@@ -20,7 +21,12 @@ export const router = createBrowserRouter([
       {
         path: "/bills",
         Component: Bills,
-        loader: () => fetch("/data.json")
+        loader: () => fetch("/data.json"),
+      },
+      {
+        path: "/bills/:id",
+        Component: BillDetails,
+        loader: () => fetch("/data.json").then(res => res.json()),
       },
       {
         path: "/profile",
@@ -29,7 +35,7 @@ export const router = createBrowserRouter([
       {
         path: "/update/id",
         Component: UpdateProfile,
-      }
+      },
     ],
   },
   {
