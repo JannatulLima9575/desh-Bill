@@ -59,8 +59,8 @@ const Navbar = () => {
       </div>
 
       <div className="navbar-end space-x-2">
-        <Link to="/login"  className="btn btn-outline btn-primary">Login</Link>
-        <Link to="/register" className="btn btn-primary">Register</Link>
+        <Link to="/auth/login"  className="btn btn-outline btn-primary">Login</Link>
+        <Link to="/auth/register" className="btn btn-primary">Register</Link>
       </div>
     </div>
   );

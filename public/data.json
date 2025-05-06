@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "bill_type": "electricity",
+    "icon": "https://example.com/icons/desco.png",
+    "organization": "DESCO",
+    "amount": 1200,
+    "due-date": "2025-05-20T08:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "bill_type": "electricity",
+    "icon": "https://example.com/icons/nesco.png",
+    "organization": "NESCO",
+    "amount": 1450,
+    "due-date": "2025-05-18T09:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "bill_type": "electricity",
+    "icon": "https://example.com/icons/pdb.png",
+    "organization": "PDB",
+    "amount": 1375,
+    "due-date": "2025-05-22T11:45:00.000Z"
+  },
+  {
+    "id": 4,
+    "bill_type": "electricity",
+    "icon": "https://example.com/icons/dpdc.png",
+    "organization": "DPDC",
+    "amount": 1600,
+    "due-date": "2025-05-25T07:15:00.000Z"
+  },
+  {
+    "id": 5,
+    "bill_type": "gas",
+    "icon": "https://example.com/icons/titas.png",
+    "organization": "TITAS",
+    "amount": 980,
+    "due-date": "2025-05-19T10:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "bill_type": "water",
+    "icon": "https://example.com/icons/wasa.png",
+    "organization": "WASA",
+    "amount": 890,
+    "due-date": "2025-05-21T06:30:00.000Z"
+  }
+]
