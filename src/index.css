@@ -20,8 +20,9 @@
 * {
     font-family: "Inter Tight", sans-serif;
 }
-/* a.active {
-    @apply bg-hover;
-} */
+ul li.active {
+    background-color: #1E3A8A;
+    color: #E0F2FE;
+} 
 
 /* //#1E3A8A #E0F2FE 	#F9FAFB #38BDF8 #64748B #1E40AF #E2E8F0 */

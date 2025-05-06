@@ -93,9 +93,9 @@ const Login = () => {
           </div>
         </div>
 
-        <div className="flex h-5 w-5 pt-3 rounded-4xl items-center justify-end ml-10">
+        <div className="flex h-5 w-5 pt-3 rounded-4xl items-center md:justify-end md:ml-10 pb-5 pl-1">
         <NavLink to="/" className="">
-        <img src={cancelIcon} alt="" />
+        <img src={cancelIcon} className="md:w-5 md:h-5"/>
         </NavLink>
       </div>
 

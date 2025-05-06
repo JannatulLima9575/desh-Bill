@@ -19,7 +19,7 @@ const icons = [
   { name: "DESCO", img: "/src/assets/desco.png" },
   { name: "NESCO", img: "/src/assets/NESCO.png" },
   { name: "WASA", img: "/src/assets/WASA.svg" },
-  { name: "TITAS", img: "/src/assets/TITAS Gas.png" },
+  { name: "TITAS", img: "/src/assets/TITAS.png" },
   { name: "PDB", img: "/src/assets/BPDB.png" },
   { name: "DPDC", img: "/src/assets/DPDC.png" },
 ];
@@ -37,7 +37,7 @@ const Hero = () => {
             এক প্ল্যাটফর্ম থেকে পান DESCO, WASA, TITAS সহ সকল সার্ভিসের বিল। <br />
             Division-wise support সহ সহজে ইউজার ফ্রেন্ডলি অভিজ্ঞতা।
           </p>
-          <NavLink to="/login" className="btn bg-blue-600 text-white hover:bg-blue-700">
+          <NavLink to="/auth/login" className="btn bg-blue-600 text-white hover:bg-blue-700">
             এখনই শুরু করুন
           </NavLink>
         </div>

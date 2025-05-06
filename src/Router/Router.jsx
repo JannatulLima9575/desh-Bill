@@ -6,6 +6,7 @@ import Profile from "../Pages/Profile";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import AuthLayout from "../RootLayout/AuthLayout";
+import UpdateProfile from "../Pages/UpdateProfile";
 
 export const router = createBrowserRouter([
   {
@@ -19,11 +20,16 @@ export const router = createBrowserRouter([
       {
         path: "/bills",
         Component: Bills,
+        loader: () => fetch("/data.json")
       },
       {
         path: "/profile",
         Component: Profile,
       },
+      {
+        path: "/update/id",
+        Component: UpdateProfile,
+      }
     ],
   },
   {

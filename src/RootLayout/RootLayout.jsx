@@ -9,7 +9,7 @@ const RootLayout = () => {
     return (
         <div className='bg-blue-50'> 
             <Navbar/>
-            <div className='bg-[#E0F2FE]'>
+            <div className='max-h-screen'>
             <Outlet>
                 <Hero/>
             </Outlet>

@@ -4,33 +4,34 @@ import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged } from "fir
 
 export const AuthContext = createContext();
 
-const auth = getAuth(app)
-const AuthProvider = ({children}) => {
+const auth = getAuth(app);
+
+const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  
-  console.log(user);
-  
-  const createUser =(email, password) => {
+
+  const createUser = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password);
   };
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
-        setUser(currentUser);
+      setUser(currentUser);
     });
-    return () => {
-      unSubscribe();
-    }
-  }, [])
+
+    return () => unSubscribe();
+  }, []);
 
   const authData = {
     user,
     setUser,
     createUser,
-  }
-  return <AuthContext value={authData}>
-        {children}
-  </AuthContext>;
+  };
+
+  return (
+    <AuthContext.Provider value={authData}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;
