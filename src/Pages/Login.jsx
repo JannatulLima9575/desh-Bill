@@ -5,6 +5,8 @@ import { NavLink } from "react-router";
 import cancelIcon from "../../src/assets/cancel.svg";
 import { useNavigate, useLocation } from "react-router";
 import { toast } from "react-toastify";
+import swal from 'sweetalert';
+
 
 const Login = () => {
   const { signIn } = use(AuthContext);
@@ -19,14 +21,15 @@ const Login = () => {
     e.preventDefault();
     signIn(email, password)
       .then((result) => {
-        toast.success("✅ Login successful!", {
+        toast.success( swal("Congratulation!", "Login successfully!", "success"), {
           position: "top-center",
           autoClose: 2000,
         });
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        toast.error(`❌ ${error.code}: ${error.message}`, {
+        // toast.error(`❌ ${error.code}: ${error.message}`, {
+        toast.error(sweetAlert("Oops...", "Something went wrong!", "error"), {
           position: "top-center",
           autoClose: 3000,
         });
