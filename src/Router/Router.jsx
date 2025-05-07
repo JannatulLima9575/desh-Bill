@@ -33,7 +33,7 @@ export const router = createBrowserRouter([
         Component: Profile,
       },
       {
-        path: "/update/id",
+        path: "/profile/update",
         Component: UpdateProfile,
       },
     ],

@@ -7,7 +7,7 @@ const PrivateRoute = ({ children }) => {
   const location = useLocation();
 
   if (loading) {
-    return <div>Loading...</div>; // বা স্পিনার
+    return <div>Loading...</div>;
   }
 
   if (user) {

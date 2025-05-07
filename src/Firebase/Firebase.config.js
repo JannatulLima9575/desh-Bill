@@ -1,12 +1,12 @@
 import { initializeApp } from "firebase/app";
 
 const firebaseConfig = {
-  // apiKey: "AIzaSyAUbUQ0L9tIi8B_FaCOqJfvJkg9crhab3M",
-  // authDomain: "deshbill-82d1b.firebaseapp.com",
-  // projectId: "deshbill-82d1b",
-  // storageBucket: "deshbill-82d1b.firebasestorage.app",
-  // messagingSenderId: "426304808345",
-  // appId: "1:426304808345:web:ada9397ce6926384cf1f08"
+  apiKey:import.meta.env.VITE_apiKey,
+  authDomain:import.meta.env.VITE_authDomain,
+  projectId:import.meta.env.VITE_projectId,
+  storageBucket:import.meta.env.VITE_storageBucket,
+  messagingSenderId:import.meta.env.VITE_messagingSenderId,
+  appId:import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
