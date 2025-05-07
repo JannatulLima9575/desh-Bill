@@ -1,28 +1,35 @@
-import React, { useContext, useState } from "react";
+import React, { use, useState } from "react";
 import loginImage from "../../src/assets/login.avif";
-import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../Provider/AuthProvider";
 import { NavLink } from "react-router";
 import cancelIcon from "../../src/assets/cancel.svg";
+import { useNavigate, useLocation } from "react-router";
+import { toast } from "react-toastify";
 
 const Login = () => {
-  const { signIn } = useContext(AuthContext);
+  const { signIn } = use(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const location = useLocation();
-  const navigate = useNavigate();
-  const from = location.state?.from?.pathname || "/";
 
   const handleSubmit = (e) => {
     e.preventDefault();
     signIn(email, password)
-      .then(() => {
+      .then((result) => {
+        toast.success("✅ Login successful!", {
+          position: "top-center",
+          autoClose: 2000,
+        });
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        console.error(error);
-        alert("Login failed. Please check credentials.");
+        toast.error(`❌ ${error.code}: ${error.message}`, {
+          position: "top-center",
+          autoClose: 3000,
+        });
       });
   };
 
@@ -44,12 +51,14 @@ const Login = () => {
             <h2 className="text-2xl font-bold mb-6 text-blue-900 text-center">
               লগইন করুন
             </h2>
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block mb-1 text-sm text-gray-700">
                   ইমেইল
                 </label>
                 <input
+                  name="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -63,6 +72,7 @@ const Login = () => {
                   পাসওয়ার্ড
                 </label>
                 <input
+                  name="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -94,11 +104,10 @@ const Login = () => {
         </div>
 
         <div className="flex h-5 w-5 pt-3 rounded-4xl items-center md:justify-end md:ml-10 pb-5 pl-1">
-        <NavLink to="/" className="">
-        <img src={cancelIcon} className="md:w-5 md:h-5"/>
-        </NavLink>
-      </div>
-
+          <NavLink to="/" className="">
+            <img src={cancelIcon} className="md:w-5 md:h-5" />
+          </NavLink>
+        </div>
       </div>
     </div>
   );

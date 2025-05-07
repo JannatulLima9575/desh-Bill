@@ -8,6 +8,7 @@ import Register from "../Pages/Register";
 import AuthLayout from "../RootLayout/AuthLayout";
 import UpdateProfile from "../Pages/UpdateProfile";
 import BillDetails from "../Pages/BillDetails";
+import PrivateRoute from "../Components/PrivateRoute/PrivateRoute ";
 
 export const router = createBrowserRouter([
   {
@@ -20,7 +21,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/bills",
-        Component: Bills,
+        element: <PrivateRoute><Bills/></PrivateRoute>,
         loader: () => fetch("/data.json"),
       },
       {
@@ -30,7 +31,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/profile",
-        Component: Profile,
+        element: <PrivateRoute><Profile/></PrivateRoute>
       },
       {
         path: "/profile/update",

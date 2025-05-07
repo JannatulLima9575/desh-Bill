@@ -115,7 +115,7 @@ const Navbar = () => {
             <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
               <div className="w-10 rounded-full">
                 <img
-                  src={user.photoURL || "https://i.ibb.co/FzJw8bD/user.png"}
+                  src={user.photoURL || "https://cdn-icons-png.flaticon.com/512/9187/9187604.png"}
                   alt="profile"
                 />
               </div>
