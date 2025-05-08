@@ -51,10 +51,15 @@ This project was developed to practice and demonstrate:
 
 src/
 ├── Components/ # Reusable UI components
+
 ├── Pages/ # Route-based page components
+
 ├── RootLayout/ # Layout components (RootLayout, AuthLayout)
+
 ├── main.jsx # Entry point
+
 └── App.jsx # Route setup
+
 
 ---
 
