@@ -56,7 +56,6 @@ src/
 ├── main.jsx # Entry point
 └── App.jsx # Route setup
 
-
 ---
 
 ## 🙋‍♀️ Developed By
