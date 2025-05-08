@@ -36,9 +36,9 @@ const icons = [
 const Hero = () => {
   return (
     <div className="bg-blue-50">
-      {/* Hero Banner */}
+
       <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-10 px-4 sm:px-6 py-10 md:py-16">
-        {/* Text */}
+
         <div className="w-full md:w-1/2 text-center md:text-left">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-blue-900 leading-snug">
             সহজে বিল পরিশোধ করুন এখন আপনার নিজের শহর থেকে!
@@ -55,7 +55,6 @@ const Hero = () => {
           </NavLink>
         </div>
 
-        {/* Image Slider */}
         <div className="w-full md:w-1/2 mb-6 md:mb-0">
           <Swiper
             modules={[Autoplay, EffectFade]}
@@ -76,7 +75,6 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Trusted Organizations */}
       <div className="max-w-6xl mx-auto py-10 px-4 sm:px-6">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 text-blue-900">
           আমরা যাদের সাথে কাজ করি

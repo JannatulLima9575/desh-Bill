@@ -1,12 +1,20 @@
 import React, { createContext, useEffect, useState } from 'react';
-import { auth, googleProvider, db } from './../Firebase/Firebase.config';
-import { createUserWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { auth, googleProvider } from './../Firebase/Firebase.config';
+import {
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  updateProfile
+} from "firebase/auth";
 
 export const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);  
   const [loading, setLoading] = useState(true);
+
+  const [balance, setBalance] = useState(10000);
 
   const createUser = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password);
@@ -56,6 +64,8 @@ const AuthProvider = ({ children }) => {
     signInWithGoogle,
     loading,
     setLoading,
+    balance,
+    setBalance,
   };
 
   return (
