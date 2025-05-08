@@ -1,13 +1,11 @@
 import React, { createContext, useEffect, useState } from 'react';
-import app from './../Firebase/Firebase.config';
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { auth, googleProvider, db } from './../Firebase/Firebase.config';
+import { createUserWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 
 export const AuthContext = createContext();
 
-const auth = getAuth(app);
-
 const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);  // Store the current user
+  const [user, setUser] = useState(null);  
   const [loading, setLoading] = useState(true);
 
   const createUser = (email, password) => {
@@ -15,10 +13,14 @@ const AuthProvider = ({ children }) => {
   };
 
   const signIn = (email, password) => {
-    return signInWithEmailAndPassword(auth, email, password)
-  }
+    return signInWithEmailAndPassword(auth, email, password);
+  };
 
-  // Function to update profile details (name and photo)
+  const signInWithGoogle = () => {
+    return signInWithPopup(auth, googleProvider);
+  };
+
+
   const updateUserProfile = async (name, photo) => {
     if (user) {
       try {
@@ -26,7 +28,7 @@ const AuthProvider = ({ children }) => {
           displayName: name,
           photoURL: photo,
         });
-        // After update, forcefully update the context to reflect changes
+
         setUser(auth.currentUser); 
         return true;
       } catch (error) {
@@ -39,7 +41,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);  // Set user to context on auth state change
+      setUser(currentUser);
       setLoading(false);
     });
 
@@ -52,6 +54,7 @@ const AuthProvider = ({ children }) => {
     createUser,
     updateUserProfile,
     signIn,
+    signInWithGoogle,
     loading,
     setLoading,
   };

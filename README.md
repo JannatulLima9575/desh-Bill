@@ -61,7 +61,7 @@ src/
 
 ## 🙋‍♀️ Developed By
 
-**Lima**  
+**Jannatul Lima**  
 [GitHub Profile](https://github.com/JannatulLima9575/)
 
 ---

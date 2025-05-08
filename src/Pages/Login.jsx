@@ -1,38 +1,67 @@
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import loginImage from "../../src/assets/login.avif";
 import { AuthContext } from "../Provider/AuthProvider";
-import { NavLink } from "react-router";
+import { NavLink } from "react-router-dom";
 import cancelIcon from "../../src/assets/cancel.svg";
 import { useNavigate, useLocation } from "react-router";
 import { toast } from "react-toastify";
-import swal from 'sweetalert';
-
+import sweetAlert from "sweetalert";
+import { getAuth, sendPasswordResetEmail } from "firebase/auth";
 
 const Login = () => {
-  const { signIn } = use(AuthContext);
+  const { signIn, signInWithGoogle } = React.useContext(AuthContext);  // Get Google sign-in from context
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const auth = getAuth();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     signIn(email, password)
       .then((result) => {
-        toast.success( swal("Congratulation!", "Login successfully!", "success"), {
-          position: "top-center",
-          autoClose: 2000,
-        });
+        toast.success(
+          sweetAlert("Congratulation!", "Login successfully!", "success"),
+          {
+            position: "top-center",
+            autoClose: 2000,
+          }
+        );
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        // toast.error(`❌ ${error.code}: ${error.message}`, {
         toast.error(sweetAlert("Oops...", "Something went wrong!", "error"), {
           position: "top-center",
           autoClose: 3000,
         });
+      });
+  };
+
+  const handleForgotPassword = () => {
+    if (!email) {
+      toast.warning("📧 অনুগ্রহ করে উপরের ইমেইল ইনপুটে ইমেইল দিন!");
+      return;
+    }
+
+    sendPasswordResetEmail(auth, email)
+      .then(() => {
+        toast.success("✅ পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।");
+      })
+      .catch((error) => {
+        toast.error(`❌ ${error.message}`);
+      });
+  };
+
+  const handleGoogleSignIn = () => {
+    signInWithGoogle()
+      .then((result) => {
+        toast.success("Login with Google successful!");
+        navigate(from, { replace: true });
+      })
+      .catch((error) => {
+        toast.error(`Google sign-in error: ${error.message}`);
       });
   };
 
@@ -57,9 +86,7 @@ const Login = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block mb-1 text-sm text-gray-700">
-                  ইমেইল
-                </label>
+                <label className="block mb-1 text-sm text-gray-700">ইমেইল</label>
                 <input
                   name="email"
                   type="email"
@@ -71,9 +98,7 @@ const Login = () => {
                 />
               </div>
               <div>
-                <label className="block mb-1 text-sm text-gray-700">
-                  পাসওয়ার্ড
-                </label>
+                <label className="block mb-1 text-sm text-gray-700">পাসওয়ার্ড</label>
                 <input
                   name="password"
                   type="password"
@@ -84,7 +109,10 @@ const Login = () => {
                   required
                 />
               </div>
-              <div className="text-right text-sm text-blue-600 hover:underline cursor-pointer">
+              <div
+                onClick={handleForgotPassword}
+                className="text-right text-sm text-blue-600 hover:underline cursor-pointer"
+              >
                 পাসওয়ার্ড ভুলে গেছেন?
               </div>
               <button
@@ -93,6 +121,12 @@ const Login = () => {
               >
                 লগইন
               </button>
+              <div
+                onClick={handleGoogleSignIn}
+                className="btn bg-red-600 text-white w-full mt-4 hover:bg-red-700"
+              >
+                Google দিয়ে লগইন করুন
+              </div>
               <p className="text-center text-sm text-gray-600 mt-4">
                 নতুন ইউজার?{" "}
                 <NavLink
