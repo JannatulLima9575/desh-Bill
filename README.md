@@ -49,21 +49,12 @@ This project was developed to practice and demonstrate:
 
 ## 📁 Folder Structure
 
-<<<<<<< HEAD
-src/
-├── Components/ # Reusable UI components
-├── Pages/ # Route-based page components
-├── RootLayout/ # Layout components (RootLayout, AuthLayout)
-├── main.jsx # Entry point
-└── App.jsx # Route setup
-=======
 src/  
 ├── Components/ # Reusable UI components  
 ├── Pages/ # Route-based page components  
 ├── RootLayout/ # Layout components (RootLayout, AuthLayout)  
 ├── main.jsx # Entry point  
 └── App.jsx # Route setup  
->>>>>>> efcfc66aa15da584d9832626cfd5cfe130de5ae2
 
 ---
 
