@@ -2,7 +2,7 @@
   {
     "id": 1,
     "bill_type": "electricity",
-    "icon": "../src/assets/desco.png",
+    "icon": "/image/desco.png",
     "organization": "DESCO",
     "amount": 1200,
     "due-date": "2025-05-20T08:00:00.000Z"
@@ -10,7 +10,7 @@
   {
     "id": 2,
     "bill_type": "electricity",
-    "icon": "../src/assets/NESCO.png",
+    "icon": "/image/NESCO.png",
     "organization": "NESCO",
     "amount": 1450,
     "due-date": "2025-05-18T09:30:00.000Z"
@@ -18,7 +18,7 @@
   {
     "id": 3,
     "bill_type": "electricity",
-    "icon": "../src/assets/BPDB.png",
+    "icon": "/image/BPDB.png",
     "organization": "PDB",
     "amount": 1375,
     "due-date": "2025-05-22T11:45:00.000Z"
@@ -26,7 +26,7 @@
   {
     "id": 4,
     "bill_type": "electricity",
-    "icon": "../src/assets/DPDC.png",
+    "icon": "/image/DPDC.png",
     "organization": "DPDC",
     "amount": 1600,
     "due-date": "2025-05-25T07:15:00.000Z"
@@ -34,7 +34,7 @@
   {
     "id": 5,
     "bill_type": "gas",
-    "icon": "../src/assets/TITAS.png",
+    "icon": "/image/TITAS.png",
     "organization": "TITAS",
     "amount": 980,
     "due-date": "2025-05-19T10:00:00.000Z"
@@ -42,7 +42,7 @@
   {
     "id": 6,
     "bill_type": "water",
-    "icon": "../src/assets/WASA.svg",
+    "icon": "/image/WASA.svg",
     "organization": "WASA",
     "amount": 890,
     "due-date": "2025-05-21T06:30:00.000Z"

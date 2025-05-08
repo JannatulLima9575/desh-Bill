@@ -7,21 +7,30 @@ import { NavLink } from "react-router";
 import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css/effect-fade";
 
+// Slide Image list
+import hero1 from "../../assets/hero.jpg"
+import hero2 from "../../assets/hero1.avif"
+import hero3 from "../../assets/hero3.jpg"
+
+// Import Organization Icons
+import DESCO from "../../assets/desco.png"
+import NESCO from "../../assets/NESCO.png"
+import WASA from "../../assets/WASA.svg"
+import TITAS from "../../assets/TITAS.png"
+import PDB from "../../assets/BPDB.png"
+import DPDC from "../../assets/DPDC.png"
+
 // Image list
-const slideImages = [
-  "/src/assets/hero.jpg",
-  "/src/assets/hero1.avif",
-  "/src/assets/hero3.jpg",
-];
+const slideImages = [hero1, hero2, hero3];
 
 // Organization Icons
 const icons = [
-  { name: "DESCO", img: "/src/assets/desco.png" },
-  { name: "NESCO", img: "/src/assets/NESCO.png" },
-  { name: "WASA", img: "/src/assets/WASA.svg" },
-  { name: "TITAS", img: "/src/assets/TITAS.png" },
-  { name: "PDB", img: "/src/assets/BPDB.png" },
-  { name: "DPDC", img: "/src/assets/DPDC.png" },
+  { name: "DESCO", img: DESCO  },
+  { name: "NESCO", img:NESCO},
+  { name: "WASA", img: WASA},
+  { name: "TITAS", img: TITAS},
+  { name: "PDB", img: PDB },
+  { name: "DPDC", img: DPDC },
 ];
 
 const Hero = () => {
