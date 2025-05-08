@@ -68,7 +68,6 @@ const Hero = () => {
               <SwiperSlide key={index}>
                 <img
                   src={img}
-                  alt={`Slide ${index}`}
                   className="w-full h-[220px] sm:h-[300px] md:h-[400px] lg:h-[480px] xl:h-[550px] object-cover rounded-xl"
                 />
               </SwiperSlide>
