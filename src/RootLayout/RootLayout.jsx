@@ -12,17 +12,23 @@ const RootLayout = () => {
   return (
     <div className="bg-blue-50 min-h-screen flex flex-col">
       <Navbar />
-      
+
       <div className="flex-1">
         <Outlet>
           <Hero />
         </Outlet>
-        
+
         {/* Info Cards Section */}
         <div className="max-w-6xl mx-auto px-4 py-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <NewsSection />
-            <ExpenseSummary />
+            <ExpenseSummary
+              expenses={{
+                electricity: 3200,
+                gas: 1200,
+                internet: 1000,
+              }}
+            />
             <CustomerSupport />
             <SecurityTips />
           </div>
