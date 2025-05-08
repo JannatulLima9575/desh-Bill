@@ -1,12 +1,68 @@
-# React + Vite
+# 🌼 Marigold - Bill Management SPA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React application for managing utility bills with user authentication, protected routes, and a winter-themed design. Built as part of Programming Hero's Assignment 09.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🌐 Live Website
 
-## Expanding the ESLint configuration
+👉 [Visit Live Site](https://deshbill-82d1b.web.app/)  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🎯 Project Purpose
+
+This project was developed to practice and demonstrate:
+
+- Firebase Authentication (Email/Password + Google Login)
+- Protected Routes using React Router
+- JSON-based Bill Data Rendering
+- Mobile-Friendly and Responsive Layout
+- Clean UI with Tailwind CSS
+- Component-Based React Architecture
+
+---
+
+## ✨ Key Features
+
+- 🔐 User Registration & Login (with form validation)
+- 🔄 Google Sign-In Integration
+- ✅ Auth Protected Routes (Bills, Profile)
+- 📃 View Bill Details from JSON data
+- 📰 Recent News section with expandable dropdowns
+- 📊 Bill Expense Summary
+- 🛟 Customer Support Info
+- 🧊 Winter Themed Security Tips
+- 📱 Fully Responsive Design
+
+---
+
+## 🛠️ NPM Packages Used
+
+- **react-router** – Routing & Navigation
+- **firebase** – Authentication
+- **tailwindcss** – Styling
+- **react-icons** – Icon Support
+- **vite** – Build Tool
+
+---
+
+## 📁 Folder Structure
+
+src/
+├── Components/ # Reusable UI components
+├── Pages/ # Route-based page components
+├── RootLayout/ # Layout components (RootLayout, AuthLayout)
+├── main.jsx # Entry point
+└── App.jsx # Route setup
+
+
+---
+
+## 🙋‍♀️ Developed By
+
+**Lima**  
+[GitHub Profile](https://github.com/JannatulLima9575/)
+
+---
+
