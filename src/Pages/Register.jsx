@@ -18,7 +18,7 @@ const Register = () => {
     const photo = form.photo.value;
     const password = form.password.value;
 
-    // Password Validation
+    // for password check valid
     if (password.length < 6) {
       setError("Password must be at least 6 characters long!");
       return;
@@ -77,7 +77,7 @@ const Register = () => {
   return (
     <div className="bg-blue-50 min-h-screen flex justify-center items-center">
       <div className="flex flex-col mx-4 md:flex-row bg-white rounded-xl shadow-lg overflow-hidden max-w-5xl w-full">
-        {/* Image Section */}
+
         <div className="hidden md:flex items-center justify-center bg-white p-8">
           <img
             src={registerImage}
@@ -86,7 +86,6 @@ const Register = () => {
           />
         </div>
 
-        {/* Register Form Section */}
         <div className="w-full md:w-1/2 p-8 flex items-center justify-center">
           <div className="w-full max-w-md">
             <h2 className="text-2xl font-bold mb-6 text-blue-900 text-center">

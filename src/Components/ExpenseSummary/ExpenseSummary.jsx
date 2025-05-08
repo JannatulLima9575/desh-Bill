@@ -2,7 +2,7 @@ import React from "react";
 
 const ExpenseSummary = ({ expenses = {} }) => {
   const total = Object.values(expenses).reduce((sum, value) => sum + value, 0);
-  const lastMonthTotal = 7800; // ধরো গত মাসের মোট খরচ
+  const lastMonthTotal = 7800;
   const percentChange = ((total - lastMonthTotal) / lastMonthTotal) * 100;
   const isIncrease = percentChange > 0;
 

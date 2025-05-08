@@ -7,7 +7,7 @@ const SingleCard = ({ card }) => {
 
   return (
     <div className="flex w-11/12 mx-auto items-center justify-between bg-[#F9FAFB] rounded-lg p-4 my-3 shadow-sm hover:shadow-md transition-all">
-      {/* Left Section: Icon & Info */}
+
       <div className="flex items-center gap-4">
         <img src={icon} alt={bill_type} className="w-10 h-10 object-contain" />
         <div>
@@ -19,7 +19,6 @@ const SingleCard = ({ card }) => {
         </div>
       </div>
 
-      {/* Right Section: Amount & Button */}
       <div className="text-right">
         <p className="text-xl font-bold text-indigo-600">
           ৳{Number(amount).toLocaleString('en-BD')}

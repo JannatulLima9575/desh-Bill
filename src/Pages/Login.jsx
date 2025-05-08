@@ -9,7 +9,7 @@ import sweetAlert from "sweetalert";
 import { getAuth, sendPasswordResetEmail } from "firebase/auth";
 
 const Login = () => {
-  const { signIn, signInWithGoogle } = React.useContext(AuthContext);  // Get Google sign-in from context
+  const { signIn, signInWithGoogle } = React.useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
@@ -68,7 +68,7 @@ const Login = () => {
   return (
     <div className="bg-blue-50 min-h-screen flex justify-center items-center">
       <div className="flex flex-col mx-4 md:flex-row bg-white rounded-xl shadow-lg overflow-hidden max-w-5xl w-full">
-        {/* Image Section */}
+
         <div className="hidden md:flex items-center justify-center bg-white p-8">
           <img
             src={loginImage}
@@ -77,7 +77,7 @@ const Login = () => {
           />
         </div>
 
-        {/* Login Form Section */}
+
         <div className="w-full md:w-1/2 p-8 flex items-center justify-center">
           <div className="w-full max-w-md">
             <h2 className="text-2xl font-bold mb-6 text-blue-900 text-center">

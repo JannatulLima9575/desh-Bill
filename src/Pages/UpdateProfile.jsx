@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 const UpdateProfile = () => {
-  const { user, setUser } = useContext(AuthContext); // Access user and setUser from context
+  const { user, setUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [name, setName] = useState(user?.displayName || '');
@@ -13,7 +13,6 @@ const UpdateProfile = () => {
   const [loading, setLoading] = useState(false);
   const [photoError, setPhotoError] = useState('');
 
-  // Validate the photo URL format
   const isValidURL = (url) => {
     const pattern = /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|bmp))$/i;
     return pattern.test(url);
@@ -22,9 +21,8 @@ const UpdateProfile = () => {
   const handleUpdate = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setPhotoError(''); // Reset photo error before attempting the update
+    setPhotoError(''); 
 
-    // Check if the photo URL is valid
     if (photo && !isValidURL(photo)) {
       setPhotoError('Invalid photo URL. Please enter a valid image URL.');
       setLoading(false);
@@ -37,7 +35,6 @@ const UpdateProfile = () => {
         photoURL: photo,
       });
 
-      // After updating profile, update the user in context
       setUser({
         ...user,
         displayName: name,
@@ -72,7 +69,7 @@ const UpdateProfile = () => {
           <label className="block text-sm font-medium text-gray-700">Photo URL</label>
           <input
             type="text"
-            className={`input input-bordered w-full ${photoError ? 'border-red-500' : ''}`} // Red border for error
+            className={`input input-bordered w-full ${photoError ? 'border-red-500' : ''}`}
             value={photo}
             onChange={(e) => setPhoto(e.target.value)}
           />
@@ -84,7 +81,7 @@ const UpdateProfile = () => {
         <div className="text-center">
           <button
             type="submit"
-            className={`btn btn-primary ${loading ? 'loading' : ''}`} // Add loading class for better UX
+            className={`btn btn-primary ${loading ? 'loading' : ''}`}
             disabled={loading}
           >
             {loading ? 'Saving...' : 'Save Changes'}

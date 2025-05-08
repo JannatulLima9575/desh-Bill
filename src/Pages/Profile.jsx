@@ -12,7 +12,6 @@ const Profile = () => {
     }
   }, [user]);
 
-  // If loading, show a loading spinner or placeholder
   if (loading) {
     return (
       <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow text-center">
@@ -23,7 +22,6 @@ const Profile = () => {
     );
   }
 
-  // If user is not logged in, prompt them to login or register
   if (!user) {
     return (
       <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow text-center">
