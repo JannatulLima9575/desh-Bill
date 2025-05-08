@@ -20,7 +20,6 @@ const AuthProvider = ({ children }) => {
     return signInWithPopup(auth, googleProvider);
   };
 
-
   const updateUserProfile = async (name, photo) => {
     if (user) {
       try {

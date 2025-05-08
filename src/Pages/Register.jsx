@@ -6,7 +6,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 import { toast } from 'react-toastify';
 
 const Register = () => {
-  const { createUser, setUser, updateUserProfile } = useContext(AuthContext);
+  const { createUser, setUser, updateUserProfile, signInWithGoogle } = useContext(AuthContext);
   const navigate = useNavigate();
   const [error, setError] = useState("");
 
@@ -54,6 +54,24 @@ const Register = () => {
           position: "top-center",
         });
       });
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithGoogle();
+      const loggedUser = result.user;
+      setUser(loggedUser);
+      toast.success("✅ Welcome with Google!", {
+        autoClose: 2000,
+        position: "top-center",
+      });
+      navigate('/');
+    } catch (error) {
+      toast.error(`❌ ${error.message}`, {
+        autoClose: 3000,
+        position: "top-center",
+      });
+    }
   };
 
   return (
@@ -117,7 +135,6 @@ const Register = () => {
                 />
               </div>
 
-              {/* Show error below the form */}
               {error && <p className="text-sm text-red-500">{error}</p>}
 
               <button
@@ -125,6 +142,14 @@ const Register = () => {
                 className="btn bg-blue-600 text-white w-full hover:bg-blue-700"
               >
                 রেজিস্টার
+              </button>
+
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                className="btn bg-red-600 text-white w-full mt-4 hover:bg-red-700"
+              >
+                Google দিয়ে রেজিস্টার করুন
               </button>
 
               <p className="text-center text-sm text-gray-600 mt-4">
@@ -140,7 +165,6 @@ const Register = () => {
           </div>
         </div>
 
-        {/* Cancel Button */}
         <div className="flex h-5 w-5 pt-3 rounded-4xl items-center md:justify-end md:ml-10 pb-5 pl-1">
           <NavLink to="/">
             <img src={cancelIcon} className="md:w-5 md:h-5" />
